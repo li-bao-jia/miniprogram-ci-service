@@ -1,14 +1,11 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-# 打印每个命令
-set -x
-#!/bin/bash
+cd "$(dirname "$0")/.."
+version="$(node -p "require('./package.json').version")"
+image="${IMAGE_NAME:-libaojia/miniprogram-ci-service}"
 
-# 进入 Dockerfile 所在目录
-cd "$(dirname "$0")"/..
-
-# Build the Docker image
-docker build -t libaojia/miniprogram-ci-service .
-
-# Run the Docker container
-# docker run -d -p 3000:3000 --name miniprogram-ci-service miniprogram-ci-service
+# 仅本地构建，不推送；版本标签与 package.json 保持一致。
+docker build --build-arg "VERSION=${version}" \
+  -t "${image}:${version}" \
+  -t "${image}:latest" .

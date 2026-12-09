@@ -1,1 +1,17 @@
-/node_modules
+# 构建上下文只允许运行所需文件；包括密钥在内的其他文件默认排除。
+**
+!Dockerfile
+!.dockerignore
+!package.json
+!package-lock.json
+!LICENSE
+!bin/
+!bin/**
+!src/
+!src/**
+**/node_modules
+**/.env*
+**/*.key
+**/*.pem
+**/*.p12
+**/*.pfx

@@ -1,7 +1,7 @@
 {
   "name": "miniprogram-ci-service",
-  "version": "1.0.0",
-  "description": "指示 miniprogram-ci 实现微信小程序上传、预览、……、成员管理等服务",
+  "version": "1.0.2",
+  "description": "通过 HTTP API 实现微信小程序代上传，预览功能完善中",
   "authors": [
     {
       "name": "L-B-Jia",
@@ -20,7 +20,7 @@
   "main": "index.js",
   "scripts": {
     "start": "node ./bin/start",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test"
   },
   "dependencies": {
     "body-parser": "^1.20.3",
@@ -28,5 +28,8 @@
     "express-validator": "^7.2.0",
     "miniprogram-ci": "^2.1.26",
     "miniprogram-mp-ci": "^1.0.7"
+  },
+  "engines": {
+    "node": ">=24 <25"
   }
 }
